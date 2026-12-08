@@ -63,14 +63,13 @@ data = [
 # Step 6: Insert data in batches
 batch_size = 5000
 
-for start in range(0, len(data), batch_size):
-    batch = data[start:start + batch_size]
-    cursor.executemany(sql, batch)
-    connection.commit()
-
-    print(f"Imported {min(start + batch_size, len(data))} / {len(data)} rows")
-
-print("Data imported successfully!")
-
-cursor.close()
-connection.close()
+try:
+    for start in range(0, len(data), batch_size):
+        batch = data[start:start + batch_size]
+        cursor.executemany(sql, batch)
+        connection.commit()
+        print(f"Imported {min(start + batch_size, len(data))} / {len(data)} rows")
+    print("Data imported successfully!")
+finally:
+    cursor.close()
+    connection.close()
